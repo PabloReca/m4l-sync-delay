@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint (ruff)
+        run: |
+          pip install ruff
+          ruff check src tools tests
+
+      - name: Rebuild the device and check it matches the committed files
+        run: |
+          python src/build.py
+          git diff --exit-code -- device/ || {
+            echo "::error::device/ is out of date. Run 'python3 src/build.py' and commit the result."
+            exit 1
+          }
+
+      - name: Static validation
+        run: python tools/validate.py

@@ -1,0 +1,16 @@
+# Local results of the in-Max test suite (machine-specific; see docs/TESTING.md)
+tests/results/
+
+# Never commit Max/Live preference backups
+*settings_backup*/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/

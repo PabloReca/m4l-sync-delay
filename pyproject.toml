@@ -1,0 +1,13 @@
+[project]
+name = "m4l-sync-delay"
+version = "1.0.0"
+description = "Tempo-synced stereo delay for Ableton Live (Max for Live audio effect)"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]

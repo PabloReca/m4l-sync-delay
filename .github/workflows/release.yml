@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild and validate
+        run: |
+          python src/build.py
+          git diff --exit-code -- device/
+          python tools/validate.py
+
+      - name: Publish GitHub release with the device attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            device/Sync_Delay.amxd \
+            --title "SYNC DELAY $GITHUB_REF_NAME" \
+            --notes "Drop \`Sync_Delay.amxd\` onto an audio track in Ableton Live (Max for Live required). See CHANGELOG.md."
